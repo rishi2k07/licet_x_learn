@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vivid">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LICET PYQ Vault</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<style>
+:root{--bg:#f6f3ff;--ink:#22174d;--card:#fff;--line:#d9cff7;--btn:#6d28d9;--btnink:#fff;--hi:#ffd166;--hiink:#22174d;--radius:16px;--head:"Sora";--body:"Figtree"}
+[data-theme=admin]{--bg:#eef1f4;--ink:#1c2733;--card:#fff;--line:#c9d1da;--btn:#1f3a52;--btnink:#fff;--hi:#cfe3ea;--hiink:#102a3a;--radius:6px}
+[data-theme=quest]{--bg:#1b1140;--ink:#fff;--card:#2b1d63;--line:#000;--btn:#ffcc00;--btnink:#241500;--hi:#39e6ff;--hiink:#04222a;--radius:4px;--head:"Press Start 2P";--body:"Nunito"}
+[data-theme=night]{--bg:#100e17;--ink:#f3efff;--card:#1d1929;--line:#544a75;--btn:#5eead4;--btnink:#06231f;--hi:#f9a8d4;--hiink:#3a0a22;--radius:12px;--head:"Sora";--body:"Figtree"}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body),system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:var(--head),system-ui,sans-serif;line-height:1.2;margin:0}
+p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 14px;border:2px solid var(--btn);border-radius:var(--radius);background:var(--btn);color:var(--btnink)}
+button.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+button[aria-pressed=true]{background:var(--hi);color:var(--hiink);border-color:var(--hi)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:12px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.big{font:2.2rem var(--head),sans-serif;line-height:1.1}
+.hi{background:var(--hi);color:var(--hiink)}
+.bar{height:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar div{height:100%;background:var(--btn)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.8rem}
+.week i{display:block;height:34px;border:1px solid var(--line);border-radius:6px;margin-bottom:4px}
+.week i.on{background:var(--btn)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+nav button{padding:8px 4px}
+#chat{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:var(--radius);max-width:88%;white-space:pre-wrap;border:1px solid var(--line)}
+.me{align-self:flex-end;background:var(--btn);color:var(--btnink)}
+.bot{align-self:flex-start}
+form{display:flex;flex-direction:column;gap:10px}
+.login{max-width:380px;margin:4vh auto}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.student{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.low{color:#b42318;font-weight:700}
+[data-theme=night] .low,[data-theme=quest] .low{color:#ffb4ab}
+footer{margin-top:24px;font-size:.85rem;opacity:.8;text-align:center}
+#brand{background:none;border:0;padding:0;color:var(--ink);font:inherit}
+#loginIcon{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;margin-left:auto}
+#looks{margin-bottom:12px}
+.hero{position:relative;min-height:340px;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(135deg,#4f2bd6,#c0267e 55%,#f46a4e);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>div{position:relative;width:100%;padding:56px 20px 20px;background:linear-gradient(transparent,rgba(34,12,74,.85) 55%);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.hero h1{font-size:clamp(1.8rem,7vw,2.8rem)}
+.hero button{background:var(--hi);border-color:var(--hi);color:var(--hiink)}
+#syllabus .subject{border-top:1px solid var(--line);padding:10px 0}
+#syllabus details{border-top:1px solid var(--line);padding:10px 0}
+#syllabus summary{cursor:pointer}
+/* attractive student colours */
+[data-theme=vivid] body{background:linear-gradient(170deg,#efe9ff,#fff0f6 45%,#e8f7ff) fixed}
+[data-theme=vivid] h2{color:#5b21b6}
+[data-theme=vivid] button:not(.plain):not([aria-pressed=true]){background:linear-gradient(100deg,#6d28d9,#be185d);border-color:transparent}
+[data-theme=vivid] .card{box-shadow:0 8px 24px rgba(91,33,182,.1)}
+[data-theme=vivid] [data-page=home] .grid .card:nth-child(1){background:#ffe4d6;border-color:#f7a582}
+[data-theme=vivid] [data-page=home] .grid .card:nth-child(2){background:#d9f6ef;border-color:#6fceb6}
+[data-theme=vivid] [data-page=home] .grid .card:nth-child(3){background:#ece3ff;border-color:#b79cf5}
+[data-theme=vivid] [data-page=home] .grid .card:nth-child(4){background:#fff0c2;border-color:#e8bd45}
+/* Quest: arcade game look */
+[data-theme=quest] body{background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.06) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.06) 31px 32px),#1b1140 fixed}
+[data-theme=quest] h1,[data-theme=quest] h2,[data-theme=quest] h3,[data-theme=quest] .big{font-weight:400;text-shadow:3px 3px 0 #000;line-height:1.5;overflow-wrap:anywhere}
+[data-theme=quest] h1{font-size:1.15rem} [data-theme=quest] h2{font-size:.9rem} [data-theme=quest] h3{font-size:.8rem;color:#ffcc00} [data-theme=quest] .big{font-size:1.4rem}
+[data-theme=quest] .card{border:4px solid #000;box-shadow:inset 0 0 0 3px #7c5cff,6px 6px 0 #000}
+[data-theme=quest] button{border:3px solid #000;box-shadow:0 5px 0 #000;font-weight:700}
+[data-theme=quest] button:active{transform:translateY(5px);box-shadow:none}
+[data-theme=quest] input,[data-theme=quest] select{border:3px solid #000}
+[data-theme=quest] .bar{height:20px;border:3px solid #000;background:#120a2e}
+[data-theme=quest] .bar div{background:repeating-linear-gradient(90deg,#4dff88 0 12px,#1fb85a 12px 15px)}
+[data-theme=quest] .week i{border:3px solid #000;background:#120a2e}
+[data-theme=quest] .week i.on{background:#ff4d6d}
+[data-theme=quest] .low{color:#ff8fa3}
+[data-theme=quest] #brand{border:0;box-shadow:none;transform:none}
+[data-theme=night] body{background:linear-gradient(170deg,#100e17,#201436) fixed}
+/* professional admin colours */
+[data-theme=admin] #adminView .card{border-top:3px solid #1f6f78}
+/* login page colour */
+#loginView{gap:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px rgba(61,30,130,.18)}
+.loginHead{padding:28px 20px;color:#fff;background:linear-gradient(135deg,#3b2a9e,#6d28d9 55%,#b0246f)}
+#loginView .loginHead h1{color:#fff;font-size:1.6rem}
+#loginView>.row{padding:16px 16px 0;flex-wrap:nowrap}
+#loginView>.row button{flex:1}
+#loginView form.card{border:0;box-shadow:none;border-radius:0;padding:16px}
+#loginView input{background:#f7f5ff}
+#loginView input:focus{background:#fff;border-color:#6d28d9}
+#asStudent[aria-pressed=true]{background:#ede5ff;color:#4c1d95;border-color:#6d28d9}
+#asAdmin[aria-pressed=true]{background:#dff1f2;color:#0f4c54;border-color:#1f6f78}
+#loginView #adminLogin button{background:#1f4e63;border-color:#1f4e63}
+/* doodles: student screens only, the admin desk stays clean */
+[data-theme=vivid] body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22none%22%20stroke%3D%22%236d28d9%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M20%2034l28-12%2028%2012-28%2012zM32%2040v14c8%207%2024%207%2032%200V40M76%2034v18%22/%3E%0A%3Cpath%20d%3D%22M160%2030l12-8%2034%2048-2%2016-14-8zM168%2036l34%2046%22/%3E%0A%3Cpath%20d%3D%22M40%20150c10-7%2022-7%2032%200%2010-7%2022-7%2032%200v36c-10-7-22-7-32%200-10-7-22-7-32%200zM72%20150v36%22/%3E%0A%3Cpath%20d%3D%22M172%20160a20%2020%200%201%201%2024%200l-4%2012h-16zM178%20180h12M180%20187h8M184%20128v-8M208%20138l6-6M160%20138l-6-6%22/%3E%0A%3Cpath%20d%3D%22M116%2092v14M109%2099h14M214%20210v10M209%20215h10%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22100%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M128%20214q8-12%2016%200t16%200%22/%3E%3C/svg%3E"),linear-gradient(170deg,#efe9ff,#fff0f6 45%,#e8f7ff) fixed}
+[data-theme=night] body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22none%22%20stroke%3D%22%23b9a8ff%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M20%2034l28-12%2028%2012-28%2012zM32%2040v14c8%207%2024%207%2032%200V40M76%2034v18%22/%3E%0A%3Cpath%20d%3D%22M160%2030l12-8%2034%2048-2%2016-14-8zM168%2036l34%2046%22/%3E%0A%3Cpath%20d%3D%22M40%20150c10-7%2022-7%2032%200%2010-7%2022-7%2032%200v36c-10-7-22-7-32%200-10-7-22-7-32%200zM72%20150v36%22/%3E%0A%3Cpath%20d%3D%22M172%20160a20%2020%200%201%201%2024%200l-4%2012h-16zM178%20180h12M180%20187h8M184%20128v-8M208%20138l6-6M160%20138l-6-6%22/%3E%0A%3Cpath%20d%3D%22M116%2092v14M109%2099h14M214%20210v10M209%20215h10%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22100%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M128%20214q8-12%2016%200t16%200%22/%3E%3C/svg%3E"),linear-gradient(170deg,#100e17,#201436) fixed}
+[data-theme=quest] body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22none%22%20stroke%3D%22%2339e6ff%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M20%2034l28-12%2028%2012-28%2012zM32%2040v14c8%207%2024%207%2032%200V40M76%2034v18%22/%3E%0A%3Cpath%20d%3D%22M160%2030l12-8%2034%2048-2%2016-14-8zM168%2036l34%2046%22/%3E%0A%3Cpath%20d%3D%22M40%20150c10-7%2022-7%2032%200%2010-7%2022-7%2032%200v36c-10-7-22-7-32%200-10-7-22-7-32%200zM72%20150v36%22/%3E%0A%3Cpath%20d%3D%22M172%20160a20%2020%200%201%201%2024%200l-4%2012h-16zM178%20180h12M180%20187h8M184%20128v-8M208%20138l6-6M160%20138l-6-6%22/%3E%0A%3Cpath%20d%3D%22M116%2092v14M109%2099h14M214%20210v10M209%20215h10%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22100%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M128%20214q8-12%2016%200t16%200%22/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.05) 31px 32px),#1b1140}
+.hero .art{position:absolute;top:10px;right:8px;width:70%;max-width:360px;opacity:.55}
+[data-theme] .hero #getStarted{background:var(--hi)!important;color:#22174d;border-color:transparent}
+.loginHead{position:relative}
+.loginHead::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M20%2034l28-12%2028%2012-28%2012zM32%2040v14c8%207%2024%207%2032%200V40M76%2034v18%22/%3E%0A%3Cpath%20d%3D%22M160%2030l12-8%2034%2048-2%2016-14-8zM168%2036l34%2046%22/%3E%0A%3Cpath%20d%3D%22M40%20150c10-7%2022-7%2032%200%2010-7%2022-7%2032%200v36c-10-7-22-7-32%200-10-7-22-7-32%200zM72%20150v36%22/%3E%0A%3Cpath%20d%3D%22M172%20160a20%2020%200%201%201%2024%200l-4%2012h-16zM178%20180h12M180%20187h8M184%20128v-8M208%20138l6-6M160%20138l-6-6%22/%3E%0A%3Cpath%20d%3D%22M116%2092v14M109%2099h14M214%20210v10M209%20215h10%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22100%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M128%20214q8-12%2016%200t16%200%22/%3E%3C/svg%3E");pointer-events:none}
+.card.alert{border:2px solid var(--hi);box-shadow:0 0 0 4px var(--hi)}
+#wellness{margin-top:0}
+[hidden]{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tiles button,.tiles div{text-align:left;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+[data-theme=vivid] .tiles button:not(.plain):not([aria-pressed=true]){background:var(--card);border-color:var(--line)}
+.tiles b{display:block;font-size:1.5rem}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.75rem}
+.chart i{display:flex;align-items:flex-end;height:90px}
+.chart i u{display:block;width:100%;background:var(--btn);border-radius:4px 4px 0 0}
+#help{margin-bottom:12px}
+#help summary{cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button id="menuBtn" class="plain" aria-label="Menu" aria-expanded="false" aria-controls="help">☰</button>
+    <h2 style="margin-right:auto"><button id="brand">LICET PYQ Vault</button></h2>
+    <button id="loginIcon" aria-label="Log in" title="Log in">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>
+    </button>
+  </div>
+  <div class="card" id="help" hidden>
+      <details><summary><b>📘 How to use</b></summary>
+        <ol>
+          <li>Choose Student login, enter your details and department.</li>
+          <li>Dashboard shows your attendance, study hours and exam countdown.</li>
+          <li>Open Papers and begin with “Study these first”.</li>
+          <li>Use Practice to revise, and Syllabus to see your subjects.</li>
+          <li>Admins use Admin login to mark attendance and add papers.</li>
+        </ol>
+      </details>
+      <details><summary><b>⚙️ Settings</b></summary>
+        <p>Theme</p>
+        <div class="row"><button type="button" class="plain" data-look="vivid">Vivid</button><button type="button" class="plain" data-look="quest">Quest mode</button><button type="button" class="plain" data-look="night">Night</button></div>
+        <label><input type="checkbox" id="bigText" style="width:auto;min-height:0"> Larger text</label>
+        <label>Daily study goal<select id="goal"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></label>
+        <label>Default semester<select id="defSem"></select></label>
+        <label><input type="checkbox" id="hideName" style="width:auto;min-height:0"> Keep my name private</label>
+      </details>
+      <details><summary><b>📞 Contact</b></summary>
+        <p id="contact"></p>
+        <p><a href="https://licet.ac.in" target="_blank" rel="noopener" style="color:inherit">LICET official website</a></p>
+      </details>
+    </div>
+  <div class="row" role="group" aria-label="Theme" id="looks" hidden>
+      <button class="plain" data-look="vivid">Vivid</button>
+      <button class="plain" data-look="quest">Quest mode</button>
+      <button class="plain" data-look="night">Night</button>
+    </div>
+
+  <main id="homeView" class="stack">
+    <div class="hero">
+      <svg class="art" viewBox="0 0 320 140" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M150 30l55-22 55 22-55 22zM175 41v27c16 13 44 13 60 0V41M260 30v34"/>
+        <path d="M40 80c18-12 38-12 56 0 18-12 38-12 56 0v44c-18-12-38-12-56 0-18-12-38-12-56 0zM96 80v44"/>
+        <path d="M272 90l14-10 26 36-1 16-14-7zM62 30v18M53 39h18M208 100q10-14 20 0t20 0"/>
+      </svg>
+      <img src="campus1.jpg" alt="LICET campus">
+      <div><h1>Welcome to LICET PYQ Vault</h1>
+      <p>Question papers, study tracking and attendance in one place for LICET students.</p>
+      <button id="getStarted">Log in to start</button></div>
+    </div>
+    
+    <div class="grid">
+      <div class="card"><h3>Question papers</h3><p>Previous year and full year papers, with repeated questions.</p></div>
+      <div class="card"><h3>Study tracking</h3><p>Streaks, hours studied and practice games.</p></div>
+      <div class="card"><h3>Syllabus and attendance</h3><p>Log in to see your syllabus and your own attendance.</p></div>
+    </div>
+  </main>
+
+  <section id="loginView" class="login stack" hidden>
+    <div class="loginHead"><h1>Your papers, your progress</h1><p>Sign in to LICET PYQ Vault</p></div>
+    <div class="row">
+      <button class="plain" id="asStudent" aria-pressed="true">Student login</button>
+      <button class="plain" id="asAdmin" aria-pressed="false">Admin login</button>
+    </div>
+    <form id="studentLogin" class="card">
+      <input name="name" placeholder="Your name" aria-label="Your name" required>
+      <input name="reg" placeholder="Register number" aria-label="Register number" required>
+      <select name="dept" aria-label="Department" required></select>
+      <input name="pass" type="password" placeholder="Password (demo: any 4+ characters)" aria-label="Password" minlength="4" required>
+      <label><input name="listed" type="checkbox" style="width:auto;min-height:0"> Show my name and visit time to other students</label>
+      <button>Log in as student</button>
+    </form>
+    <form id="adminLogin" class="card" hidden>
+      <input name="pass" type="password" placeholder="Admin passcode (demo: admin123)" aria-label="Admin passcode" required>
+      <button>Log in as admin</button>
+      <p role="alert" id="adminMsg"></p>
+    </form>
+  </section>
+
+  <main id="studentView" hidden>
+    <div class="top"><div><h1 id="hello"></h1><p id="myDept"></p></div><button class="plain" data-logout>Log out</button></div>
+    <nav>
+      <button class="plain" data-tab="home">Dashboard</button>
+      <button class="plain" data-tab="attendance">Attendance</button>
+      <button class="plain" data-tab="syllabus">Syllabus</button>
+      <button class="plain" data-tab="papers">Papers</button>
+      <button class="plain" data-tab="practice">Practice</button>
+      <button class="plain" data-tab="ai">Ask AI</button>
+    </nav>
+
+    <section data-page="home">
+      <div id="dash" class="tiles"></div>
+      <div class="card" style="margin-bottom:12px"><h3>Today's goal</h3><p id="goalText"></p><div class="bar"><div id="goalBar"></div></div></div>
+      <div class="card" style="margin-bottom:12px"><h3>Study hours, last 7 days</h3><div id="chart" class="chart"></div></div>
+      <div id="wellness" class="grid">
+        <div class="card" id="waterCard"><h3>Hydration check</h3><div class="big" id="glasses"></div><p id="waterMsg" role="status"></p><button id="drank">I drank a glass</button></div>
+        <div class="card" id="sleepCard"><h3>Sleep check</h3><div class="big" id="nowTime"></div><p id="sleepMsg" role="status"></p><button class="plain" id="keepGoing" hidden>Keep studying</button><label>My bedtime<input type="time" id="bed"></label></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Learning streak</h3><div class="big" id="streak"></div><div class="week" id="week"></div></div>
+        <div class="card"><h3>Hours studied</h3><div class="big" id="today"></div><p id="totals"></p><button id="timer"></button></div>
+        <div class="card"><h3 id="level"></h3><div class="bar"><div id="xpBar"></div></div><p id="xp"></p></div>
+        <div class="card"><h3>Exam countdown</h3><div class="big" id="days"></div><label>Exam date<input type="date" id="examDate"></label></div>
+      </div>
+      <div class="card" style="margin-bottom:12px"><h3>Recent visitors</h3><div id="visitors"></div><p id="visitNote"></p></div>
+      <div class="card"><h3>Leaderboard on this device</h3><div id="board"></div></div>
+    </section>
+
+    <section data-page="attendance" hidden>
+      <div class="card" style="margin-bottom:12px"><h3>Your attendance</h3><div class="big" id="att"></div><div class="bar"><div id="attBar"></div></div><p id="attNote"></p></div>
+    </section>
+
+    <section data-page="syllabus" hidden>
+    <div class="card" id="sylCard">
+      <h3>Study syllabus</h3>
+      <p>Regulation 2024. Pick your department and semester.</p>
+      <label>Department<select id="dept"></select></label>
+      <div class="row" id="sems" role="group" aria-label="Semester"></div>
+      <div id="syllabus"></div>
+      <a id="sylPdf" style="color:inherit" target="_blank" rel="noopener">Full syllabus PDF on the LICET website</a>
+    </div>
+    </section>
+
+    <section data-page="papers" hidden></section>
+
+    <section data-page="practice" hidden>
+      <div class="grid">
+        <div class="card"><h3>Guess before you peek</h3><p id="guessQ"></p><div class="row" id="guessOpts"></div><p id="guessMsg" role="status"></p><button class="plain" id="guessNext">Next question</button></div>
+        <div class="card"><h3>Flip card</h3><p id="flipQ"></p><p id="flipBack" class="hi" hidden></p><div class="row"><button id="flip">Flip</button><button class="plain" id="explain">Explain with AI</button><button class="plain" id="flipNext">Next card</button></div></div>
+      </div>
+      <div class="card"><h3>Boss battle</h3><p>Up to 10 of the most repeated questions in 15 minutes. Mark the ones you can answer.</p><p class="big" id="clock"></p><p id="bossQ"></p><div class="row"><button id="bossStart">Start battle</button><button id="bossYes" hidden>I can answer this</button><button class="plain" id="bossNo" hidden>Not yet</button></div></div>
+    </section>
+
+    <section data-page="ai" hidden>
+      <div class="card">
+        <h3>Ask about anything</h3>
+        <div id="chat" aria-live="polite"></div>
+        <div class="row">
+          <button class="plain" data-ask="How should I study for my exams?">How to study</button>
+          <button class="plain" data-ask="Which questions repeat?">Repeated questions</button>
+        </div>
+        <form id="askForm"><input id="q" placeholder="Type your question" aria-label="Your question" maxlength="2000" required><button>Send</button></form>
+      </div>
+    </section>
+  </main>
+
+  <main id="adminView" hidden>
+    <div class="top"><h1>Admin desk</h1><button class="plain" data-logout>Log out</button></div>
+    <div id="adminDash" class="tiles"></div>
+    <div class="tabs"><button class="plain" data-admin="attendance">Attendance</button><button class="plain" data-admin="papers">Question papers</button></div>
+
+    <section data-desk="attendance" class="stack">
+      <div class="card">
+        <h3>Mark attendance</h3>
+        <div class="row"><label>Class<select id="cls"></select></label><label>Date<input type="date" id="date"></label></div>
+        <p id="markInfo"></p>
+        <div id="roster" class="stack"></div>
+        <button id="saveAtt">Save attendance</button>
+        <p id="attStatus" role="status"></p>
+      </div>
+      <form id="addStudent" class="card">
+        <h3>Add students</h3>
+        <input name="cls" placeholder="Class, for example CSE - B" aria-label="Class" required>
+        <textarea name="list" rows="4" placeholder="One student per line: register number, name" aria-label="Students" required></textarea>
+        <button>Add students</button>
+        <p id="addStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section data-desk="papers" hidden>
+    <form id="add" class="card">
+      <h3>Add a paper</h3>
+      <input name="subject" placeholder="Subject" aria-label="Subject" required>
+      <select name="sem" aria-label="Semester"></select>
+      <select name="type" aria-label="Exam type"></select>
+      <input name="year" type="number" min="2000" max="2100" value="2026" aria-label="Year" required>
+      <textarea name="questions" rows="5" placeholder="Questions, one per line" aria-label="Questions" required></textarea>
+      <label>PDF (optional)<input name="pdf" type="file" accept="application/pdf"></label>
+      <button>Add paper</button>
+      <p id="status" role="status"></p>
+    </form>
+    <div id="adminList"></div>
+    </section>
+  </main>
+  <footer>Student project demo. Not an official LICET system yet.</footer>
+</div>
+
+<template id="papersTpl">
+  <div class="stack">
+    <input id="search" type="search" placeholder="Search subject or question" aria-label="Search">
+    <div class="row"><select id="fSem" aria-label="Semester"></select><select id="fType" aria-label="Exam type"></select></div>
+    <div class="card"><h3>Study these first</h3><p id="ready" role="status"></p><div class="bar"><div id="readyBar"></div></div><div id="topQ" class="stack"></div></div>
+    <div id="list" class="stack"></div>
+  </div>
+</template>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const TYPES = ["Internal","Semester","Full year"];
+let papers = load("pyq2", [
+ {id:1,subject:"Programming in C",sem:2,type:"Semester",year:2024,questions:["Explain the storage classes in C.","Write a program to reverse a string.","Differentiate call by value and call by reference."]},
+ {id:2,subject:"Programming in C",sem:2,type:"Semester",year:2025,questions:["Explain the storage classes in C.","What is a pointer? Give an example.","Differentiate call by value and call by reference."]},
+ {id:3,subject:"Programming in C",sem:2,type:"Internal",year:2025,questions:["Explain the storage classes in C.","Write a program to find a factorial."]},
+ {id:4,subject:"Data Structures",sem:2,type:"Semester",year:2025,questions:["Implement a stack using an array.","Explain binary search tree insertion."]},
+ {id:5,subject:"Data Structures",sem:2,type:"Full year",year:2024,questions:["Implement a stack using an array.","Compare BFS and DFS."]}
+]);
+let users = load("pyqUsers", {});
+let myReg = "";
+let me = null;          // logged-in student's record
+const pdfs = {};        // PDF links last only until reload
+
+/* ---------- themes ---------- */
+function setLook(name) {
+  document.documentElement.dataset.theme = name;
+  $$("[data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === name));
+  store("pyqLook", name);
+  if (!document.querySelector("#loginView").hidden) document.documentElement.dataset.theme = "vivid";
+  if (typeof me !== "undefined" && me) renderWellness();
+}
+$$("[data-look]").forEach(b => b.onclick = () => setLook(b.dataset.look));
+const savedLook = load("pyqLook", "vivid");
+setLook(["quest","night"].includes(savedLook) ? savedLook : "vivid");
+
+/* ---------- login (DEMO ONLY: real checks must happen on a server) ---------- */
+function menu(open) { $("#help").hidden = !open; $("#menuBtn").setAttribute("aria-expanded", open); }
+$("#menuBtn").onclick = () => menu($("#help").hidden);
+function show(view) {
+  menu(false); $("#menuBtn").hidden = view !== "homeView";
+  ["homeView","loginView","studentView","adminView"].forEach(v => $("#"+v).hidden = v !== view);
+  const admin = view === "adminView";   // the admin desk always uses the professional look
+  $("#looks").hidden = view !== "studentView";
+  $("#loginIcon").hidden = view === "studentView" || admin;
+  document.documentElement.dataset.theme = admin ? "admin" : view === "loginView" ? "vivid" : load("pyqLook", "vivid");
+}
+function pickRole(admin) {
+  $("#studentLogin").hidden = admin; $("#adminLogin").hidden = !admin;
+  $("#asStudent").setAttribute("aria-pressed", !admin); $("#asAdmin").setAttribute("aria-pressed", admin);
+}
+$("#asStudent").onclick = () => pickRole(false);
+$("#asAdmin").onclick = () => pickRole(true);
+
+$("#studentLogin").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target, reg = "r:" + f.elements.reg.value.trim().toUpperCase();
+  myReg = reg.slice(2);
+  me = users[reg] ||= {name:"", days:{}, xp:0, done:{}, start:null, exam:""};
+  me.dept = f.elements.dept.value;
+  const listed = f.elements.listed.checked, visitor = f.elements.name.value.trim();
+  me.name = f.elements.name.value.trim();   // the password is never stored
+  saveUsers(); f.reset(); show("studentView"); tab("home"); resetPractice();
+  $("#hello").textContent = "Hi " + me.name;
+  $("#myDept").textContent = me.dept;
+  $("#dept").value = me.dept; sylSem = +prefs.sem || 1; showSyllabus();
+  $("#fSem").value = prefs.sem; me.hide = prefs.hide; saveUsers();
+  $("#examDate").value = me.exam;
+  $("#chat").innerHTML = ""; say("Ask me about a subject, a study plan, or anything else.", "bot");
+  renderHome(); renderPapers();
+  logVisit(listed && !prefs.hide ? {name:visitor, dept:me.dept} : null);
+};
+$("#adminLogin").onsubmit = e => {
+  e.preventDefault();
+  const ok = e.target.elements.pass.value === "admin123";
+  $("#adminMsg").textContent = ok ? "" : "Wrong passcode. Try again.";
+  e.target.reset();
+  if (ok) { show("adminView"); renderAdmin(); openDesk("attendance"); }
+};
+$$("[data-logout]").forEach(b => b.onclick = () => {
+  if (me?.start) stopTimer();
+  clearInterval(boss.id); me = null; show("homeView");
+});
+$("#loginIcon").onclick = $("#getStarted").onclick = () => show("loginView");
+$("#brand").onclick = () => { if ($("#studentView").hidden && $("#adminView").hidden) show("homeView"); else if (me) tab("home"); };
+// A missing photo is removed, leaving the coloured panel behind it
+$$("#homeView img").forEach(i => { i.onerror = () => i.remove(); if (i.complete && !i.naturalWidth) i.remove(); });
+const saveUsers = () => store("pyqUsers", users);
+
+/* ---------- settings and contact ---------- */
+const CONTACT = {team:"", email:"", phone:""};   // fill in your own details
+$("#contact").textContent = [CONTACT.team, CONTACT.email, CONTACT.phone].filter(Boolean).join(" · ") || "Team contact details coming soon.";
+const bigText = on => { document.body.style.zoom = on ? 1.15 : 1; $("#bigText").checked = on; store("pyqBig", on); };
+$("#bigText").onchange = e => bigText(e.target.checked);
+bigText(load("pyqBig", false));
+
+const prefs = load("pyqPrefs", {goal:2, sem:"", hide:false});
+$("#defSem").innerHTML = `<option value="">Not set</option>` + [1,2,3,4,5,6,7,8].map(n => `<option value="${n}">Semester ${n}</option>`).join("");
+$("#goal").value = prefs.goal; $("#defSem").value = prefs.sem; $("#hideName").checked = prefs.hide;
+$("#goal").onchange = $("#defSem").onchange = $("#hideName").onchange = () => {
+  Object.assign(prefs, {goal:+$("#goal").value, sem:$("#defSem").value, hide:$("#hideName").checked});
+  store("pyqPrefs", prefs);
+};
+
+/* ---------- hours and streak ---------- */
+const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate()-n); return d; };
+const running = () => me.start ? Math.min((Date.now()-me.start)/1000, 4*3600) : 0;  // cap forgotten timers
+function seconds(d) {
+  const k = dayKey(d);
+  return (me.days[k] || 0) + (me.start && dayKey(new Date(me.start)) === k ? running() : 0);
+}
+const studied = d => seconds(d) >= 60;
+function streak() {
+  let i = studied(new Date()) ? 0 : 1, n = 0;
+  while (studied(daysAgo(i++))) n++;
+  return n;
+}
+const fmt = s => `${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`;
+function stopTimer() {
+  const s = running(), k = dayKey(new Date(me.start));
+  me.days[k] = (me.days[k] || 0) + s;
+  me.xp += Math.floor(s/60);
+  me.start = null; saveUsers();
+}
+$("#timer").onclick = () => { me.start ? stopTimer() : (me.start = Date.now()); saveUsers(); renderHome(); };
+$("#examDate").onchange = e => { me.exam = e.target.value; saveUsers(); renderHome(); };
+
+function renderDash() {
+  const hrs = seconds(new Date()) / 3600;
+  $("#goalText").textContent = `${fmt(hrs*3600)} of ${prefs.goal}h` + (hrs >= prefs.goal ? " · Goal reached!" : "");
+  $("#goalBar").style.width = Math.min(100, hrs/prefs.goal*100) + "%";
+  const rec = roster[myReg], pct = rec ? percent(rec) : null;
+  const top = counts().slice(0,5), done = top.filter(x => me.ready?.[x.subject+"|"+x.q]).length;
+  const left = me.exam ? Math.round((new Date(me.exam+"T00:00") - new Date().setHours(0,0,0,0))/864e5) : null;
+  const tiles = [["attendance","Attendance",showPct(pct)], ["papers","Top questions ready",`${done}/${top.length}`],
+    ["practice","XP earned",me.xp], ["syllabus","Days to exam",left === null || left < 0 ? "Not set" : left]];
+  $("#dash").innerHTML = tiles.map(([to,label,value]) => `<button data-go="${to}">${label}<b>${value}</b></button>`).join("");
+  const days = [6,5,4,3,2,1,0].map(i => ({d:daysAgo(i), s:seconds(daysAgo(i))}));
+  const max = Math.max(3600, ...days.map(x => x.s));
+  $("#chart").innerHTML = days.map(x => `<span><i><u style="height:${x.s/max*100}%"></u></i>${"SMTWTFS"[x.d.getDay()]}<br>${(x.s/3600).toFixed(1)}h</span>`).join("");
+}
+$("#dash").onclick = e => { const b = e.target.closest("[data-go]"); if (b && b.dataset.go !== "syllabus") tab(b.dataset.go); else if (b) $("#examDate").focus(); };
+function renderAdminDash() {
+  const all = Object.values(roster), pcts = all.map(percent).filter(p => p !== null);
+  const tiles = [["Students",all.length], ["Average attendance",showPct(pcts.length ? pcts.reduce((a,b) => a+b,0)/pcts.length : null)],
+    [`Below ${MIN}%`,pcts.filter(p => p < MIN).length], ["Question papers",papers.length]];
+  $("#adminDash").innerHTML = tiles.map(([label,value]) => `<div>${label}<b>${value}</b></div>`).join("");
+}
+function renderHome() {
+  if (!me) return;
+  renderDash();
+  renderAttendance();
+  renderWellness();
+  const n = streak();
+  $("#streak").textContent = n + (n === 1 ? " day" : " days");
+  $("#week").innerHTML = [6,5,4,3,2,1,0].map(i => {
+    const d = daysAgo(i), on = studied(d);
+    return `<span><i class="${on?"on":""}" title="${on?"Studied":"Not studied"}"></i>${"SMTWTFS"[d.getDay()]}</span>`;
+  }).join("");
+  $("#today").textContent = fmt(seconds(new Date()));
+  const week = [0,1,2,3,4,5,6].reduce((t,i) => t + seconds(daysAgo(i)), 0);
+  const all = Object.values(me.days).reduce((a,b) => a+b, 0) + running();
+  $("#totals").textContent = `Today. Last 7 days: ${fmt(week)}. All time: ${fmt(all)}.`;
+  $("#timer").textContent = me.start ? "Stop studying" : "Start studying";
+  $("#level").textContent = "Level " + (Math.floor(me.xp/400)+1);
+  $("#xpBar").style.width = (me.xp%400)/4 + "%";
+  $("#xp").textContent = `${me.xp%400} of 400 XP towards the next level`;
+  if (me.exam) {
+    const left = Math.round((new Date(me.exam+"T00:00") - new Date().setHours(0,0,0,0))/864e5);
+    $("#days").textContent = left < 0 ? "Date passed" : left + " days";
+  } else $("#days").textContent = "Set a date";
+  $("#board").innerHTML = Object.values(users).sort((a,b) => b.xp-a.xp).slice(0,5)
+    .map((u,i) => `<p>${i+1}. ${esc(u.hide ? "Private student" : u.name)}, ${u.xp} XP</p>`).join("");
+}
+setInterval(() => { if (me) renderHome(); }, 15000);
+
+/* ---------- night study: water and sleep checks ---------- */
+const REMIND = 45;   // minutes between water reminders
+function water() {
+  const day = dayKey(new Date());
+  if (me.water?.day !== day) me.water = {day, n:0, at:Date.now()};
+  return me.water;
+}
+function isLate(bed, now = new Date()) {   // from bedtime until 5 am, also for after-midnight bedtimes
+  const [h, m] = bed.split(":").map(Number);
+  const since = t => (t - 17*60 + 1440) % 1440;   // count the night from 5 pm
+  const mins = now.getHours()*60 + now.getMinutes();
+  return since(mins) >= since(h*60+m) && since(mins) < since(5*60);
+}
+function renderWellness() {
+  const night = document.documentElement.dataset.theme === "night";
+  $("#wellness").hidden = !night;
+  if (!night) return;
+  const w = water(), idle = Math.floor((Date.now()-w.at)/60000), due = idle >= REMIND;
+  $("#glasses").textContent = w.n + (w.n === 1 ? " glass" : " glasses");
+  $("#waterMsg").textContent = due ? "Time for some water." : `Next reminder in ${REMIND-idle} min.`;
+  $("#waterCard").classList.toggle("alert", due);
+  const bed = me.bed || "23:00";
+  const tonight = dayKey(new Date(Date.now() - 5*3600000));   // a night runs until 5 am
+  const late = isLate(bed) && me.quiet !== tonight;
+  if (document.activeElement !== $("#bed")) $("#bed").value = bed;
+  $("#nowTime").textContent = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  $("#sleepMsg").textContent = late ? "It's past your bedtime. Studying on? Your choice, but even some sleep helps you remember."
+    : isLate(bed) ? "Reminder off for tonight. Rest when you can." : "You're still within your study time.";
+  $("#keepGoing").hidden = !late;
+}
+$("#drank").onclick = () => { const w = water(); w.n++; w.at = Date.now(); saveUsers(); renderWellness(); };
+$("#keepGoing").onclick = () => { me.quiet = dayKey(new Date(Date.now() - 5*3600000)); saveUsers(); renderWellness(); };
+$("#bed").onchange = e => { if (e.target.value) { me.bed = e.target.value; saveUsers(); renderWellness(); } };
+
+function tab(name) {
+  $$("[data-page]").forEach(s => s.hidden = s.dataset.page !== name);
+  $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === name));
+  if (name === "home" || name === "attendance") renderHome();
+}
+$$("[data-tab]").forEach(b => b.onclick = () => tab(b.dataset.tab));
+
+/* ---------- papers ---------- */
+$("[data-page=papers]").append($("#papersTpl").content);
+const opts = (el, values, all) => el.innerHTML = (all ? `<option value="">${all}</option>` : "") +
+  values.map(v => `<option value="${v}">${typeof v === "number" ? "Semester "+v : v}</option>`).join("");
+const SEMS = [1,2,3,4,5,6,7,8];
+opts($("#fSem"), SEMS, "All semesters"); opts($("#fType"), TYPES, "All exam types");
+opts($("#add").elements.sem, SEMS); opts($("#add").elements.type, TYPES);
+
+function card(p, admin) {
+  return `<article class="card"><h3>${esc(p.subject)}, ${p.year}</h3><p>Semester ${p.sem}, ${esc(p.type)} exam</p>
+    <details><summary>View ${p.questions.length} questions</summary><ol>${p.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ol></details>
+    ${pdfs[p.id] ? `<a style="color:inherit" href="${pdfs[p.id]}" target="_blank">Open PDF</a>` : ""}
+    ${admin ? `<button class="plain" data-del="${p.id}">Delete paper</button>` : ""}</article>`;
+}
+function renderTop() {
+  if (!me) return;
+  me.ready ||= {};
+  const sem = $("#fSem").value, top = counts().filter(x => !sem || x.sem == sem).slice(0,5);
+  const done = top.filter(x => me.ready[x.subject+"|"+x.q]).length;
+  $("#ready").textContent = top.length ? `Most repeated questions. You've prepared ${done} of ${top.length}.` : "No questions for this semester yet.";
+  $("#readyBar").style.width = (top.length ? done/top.length*100 : 0) + "%";
+  $("#topQ").innerHTML = top.map(x => `<label><input type="checkbox" style="width:auto;min-height:0" data-key="${esc(x.subject+"|"+x.q)}" ${me.ready[x.subject+"|"+x.q] ? "checked" : ""}> ${esc(x.q)} <b>(${esc(x.subject)}, ${x.n}×)</b></label>`).join("");
+}
+$("#topQ").onchange = e => { me.ready[e.target.dataset.key] = e.target.checked; saveUsers(); renderTop(); };
+function renderPapers() {
+  renderTop();
+  const term = $("#search").value.toLowerCase(), sem = $("#fSem").value, type = $("#fType").value;
+  $("#list").innerHTML = papers
+    .filter(p => (!sem || p.sem == sem) && (!type || p.type === type) && (p.subject+" "+p.questions.join(" ")).toLowerCase().includes(term))
+    .sort((a,b) => b.year-a.year).map(p => card(p)).join("") || "<p>No papers match. Try another search.</p>";
+}
+["#search","#fSem","#fType"].forEach(s => $(s).oninput = renderPapers);
+
+function renderAdmin() { renderAdminDash(); $("#adminList").innerHTML = `<div class="stack" style="margin-top:12px">${papers.map(p => card(p,true)).join("")}</div>`; }
+$("#add").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements, id = Date.now();
+  const questions = f.questions.value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (!questions.length) return $("#status").textContent = "Type at least one question.";
+  if (f.pdf.files[0]) pdfs[id] = URL.createObjectURL(f.pdf.files[0]);
+  papers.push({id, subject:f.subject.value.trim(), sem:+f.sem.value, type:f.type.value, year:+f.year.value, questions});
+  store("pyq2", papers); e.target.reset(); renderAdmin();
+  $("#status").textContent = "Paper added.";
+};
+$("#adminList").onclick = e => {
+  const id = e.target.dataset.del;
+  if (id && confirm("Delete this paper?")) { papers = papers.filter(p => p.id != id); store("pyq2", papers); renderAdmin(); }
+};
+
+const DEPTS = {"Computer Science and Engineering":{"url":"https://licet.ac.in/wp-content/uploads/2026/10/CSE_R2024_05102026.pdf","sems":["MA24101|Calculus for Engineers|4;BE24101|Basic Electrical and Electronics Engineering|3;CY24101|Applied Chemistry|3;HS24101|English for Professional Communication|3;GE24101|Heritage of Tamils|1;GE24112|Problem Solving using Python|4;CY24121|Engineering Chemistry Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","MA24201|Probability and Queuing Theory|4;CS24201|Programming in C|3;PH24201|Physics for Information Science|3;GE24201|Tamils and Technology|1;GE24111|Engineering Graphics|4;CS24221|C Programming Laboratory|2;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","MA24301|Discrete Mathematics|4;BS24301|Environmental Science and Sustainability|3;CS24301|Data Structures|3;CS24302|Database Management Systems|3;CS24311|Digital Principles and Computer Organization|4;CS24312|Object Oriented Programming in JAVA|4;CS24321|Data Structures Laboratory|1.5;CS24322|Database Management Systems Laboratory|1.5;FC24301|Soft Skills|1;BS24321|System Discovery and Analysis|0","MA24401|Linear Algebra and Number Theory|4;CS24401|Operating Systems|3;CS24402|Microprocessors and Micro Controllers|3;CS24411|Design and Analysis of Algorithms|4;CS24412|Object Oriented Software Engineering|4;CS24413|Foundations of Data Science|3;CS24421|Operating Systems Laboratory|1.5;CS24422|Microprocessors and Micro Controllers Laboratory|1.5;HS24321|Communication Skills Building Laboratory|1;CS24423|Project Driven Learning|1","CS24501|Theory of Computation|3;GE24501|Project Management and Operations Management|2;CS24511|Artificial Intelligence and Machine Learning|4;CS24512|Computer Networks|4;|Professional Elective 1|3;|Professional Elective 2|3;FC24501|Universal Human Values and Service Learning|1;BS24502|Logical Reasoning and Aptitude Training|1;GE24503|Financial Literacy|0","CS24601|Compiler Design|4;GE24502|Entrepreneurship and International Business Market|2;CS24611|Distributed and Cloud Computing|4;CS24612|Embedded Systems and IoT|4;CS24613|Internet Programming|4;|Professional Elective 3|3;|Professional Elective 4|3;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1","|Open Elective 1|3;|Open Elective 2|3;|Audit Courses|0;GE24701|Working to Engineer a Better World|2;CS24711|Cryptography and Cyber Security|4;|Professional Elective 5|3;|Professional Elective 6|3;CS24721|Professional Project I|2;CS24722|Internship|2","CS24821|Professional Project II|10"]},"Information Technology":{"url":"https://licet.ac.in/wp-content/uploads/2026/10/Curriculum_IT_Rev2_Final_25Oct26.pdf","sems":["MA24101|Calculus for Engineers|4;BE24101|Basic Electrical and Electronics Engineering|3;CY24101|Applied Chemistry|3;HS24101|English for Professional Communication|3;GE24101|Heritage of Tamils|1;GE24112|Problem Solving using Python|4;CY24121|Engineering Chemistry Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","MA24204|Probability and Statistics|4;CS24201|Programming in C|3;PH24201|Physics for Information Science|3;GE24201|Tamils and Technology|1;GE24111|Engineering Graphics|4;CS24221|C Programming Laboratory|2;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","MA24301|Discrete Mathematics|4;BS24301|Environmental Science and Sustainability|3;IT24301|Data Structures and Algorithms|3;CS24311|Digital Principles and Computer Organization|4;CS24312|Object Oriented Programming in JAVA|4;CS24413|Foundation of Data Science|3;IT24321|Data Structures and Algorithms Laboratory|2;FC24301|Soft Skills|1;BS24321|System Discovery and Analysis|0","MA24401|Linear Algebra and Number Theory|4;CS24302|Database Management Systems|3;CS24401|Operating Systems|3;IT24402|Computer Architecture|3;IT24411|Web Essentials|4;CS24322|Database Management Systems Laboratory|1.5;CS24421|Operating Systems Laboratory|1.5;HS24321|Communication Skills Building Laboratory|1;IT24423|Project Driven Learning|1","IT24501|Computer Networks|3;GE24501|Project Management and Operations Management|2;IT24511|Software Engineering|4;CS24511|Artificial Intelligence and Machine Learning|4;|Professional Elective 1|3;|Professional Elective 2|3;IT24521|Networks Lab|2;FC24501|Universal Human Values and Service Learning|1;BS24502|Logical Reasoning and Aptitude Training|1;GE24503|Financial Literacy|0","IT24601|Full Stack Web Development|3;|Open Elective 1|3;GE24502|Entrepreneurship and International Business Market|2;CS24612|Embedded Systems and IoT|4;|Professional Elective 3|3;|Professional Elective 4|3;IT24621|Full Stack Web Development Laboratory|2;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1","IT24701|Cryptography and Network Security|3;|Open Elective 2|3;|Open Elective 3|3;GE24701|Working to Engineer a Better World|2;|Audit Courses|0;|Professional Elective 5|3;|Professional Elective 6|3;IT24721|Security Laboratory|2;IT24722|Professional Project I|2;IT24723|Internship|2","IT24821|Professional Project II|10"]},"Artificial Intelligence and Data Science":{"url":"https://licet.ac.in/wp-content/uploads/2026/07/AIDS-Curriculum_Update_080726.pdf","sems":["MA24101|Calculus for Engineers|4;BE24101|Basic Electrical and Electronics Engineering|3;CY24101|Applied Chemistry|3;HS24101|English for Professional Communication|3;GE24101|Heritage of Tamils|1;GE24112|Problem Solving using Python|4;CY24121|Engineering Chemistry Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","MA24204|Probability and Statistics|4;AD24201|C and Elementary Data Structures|3;PH24201|Physics for Information Science|3;GE24201|Tamils and Technology|1;GE24111|Engineering Graphics|4;AD24221|C and Elementary Data Structures Laboratory|2;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","MA24301|Discrete Mathematics|4;AD24301|Artificial Intelligence|3;AD24302|Non-Linear Data Structures and Algorithms|3;BS24301|Environmental Science and Sustainability|3;AD24311|Database Design and Management|4;CS24312|Object Oriented Programming in JAVA|4;AD24321|Artificial Intelligence Laboratory|1.5;AD24322|Non-Linear Data Structures and Algorithms Laboratory|1.5;BS24321|System Discovery and Analysis|0","MA24403|Transforms and Linear Algebra|4;AD24401|Machine Learning|3;CS24401|Operating Systems|3;AD24411|Data Engineering|4;CS24311|Digital Principles and Computer Organisation|4;AD24421|Machine Learning Laboratory|1.5;CS24421|Operating Systems Laboratory|1.5;AD24422|Project Driven Learning|1;FC24301|Soft Skills|1;HS24321|Communication Skills Building Laboratory|1","AD24501|Big Data Analytics|3;AD24502|Neural Networks and Deep Learning|3;GE24501|Project Management and Operations Management|2;AD24512|Data Visualization and Story Telling|4;CS24512|Computer Networks|4;|Professional Elective 1|3;AD24521|Big Data Analytics Lab|1.5;AD24522|Deep Learning Lab|1.5;BS24502|Logical Reasoning and Aptitude Training|1;FC24501|Universal Human Values and Service Learning|1","GE24502|Entrepreneurship and International Business Market|2;CS24611|Distributed and Cloud Computing|4;|Professional Elective 2|3;|Professional Elective 3|3;|Professional Elective 4|3;|Open Elective 1|3;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1;GE24503|Financial Literacy|0","|Open Elective 2|3;|Open Elective 3|3;GE24701|Working to Engineer a Better World|2;|Audit Course|0;AD24711|Information Security|4;|Professional Elective 5|3;|Professional Elective 6|3;AD24721|Professional Project I|2;AD24722|Internship|2","AD24821|Professional Project II|10"]},"Electronics and Communication Engineering":{"url":"https://licet.ac.in/wp-content/uploads/2026/07/Curriculum_ECE_R2024_Rev-4.pdf","sems":["MA24101|Calculus for Engineers|4;BE24103|Basic Electrical and Instrumentation Engineering|3;HS24101|English for Professional Communication|3;PH24102|Engineering Physics|3;GE24101|Heritage of Tamils|1;GE24111|Engineering Graphics|4;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","MA24202|Laplace Transforms and Complex Variables|4;CY24201|Chemistry for Electronic Engineering|3;EC24201|C Programming and Data Structures|3;GE24201|Tamils and Technology|1;EC24211|Circuit Analysis|4;CY24121|Engineering Chemistry Laboratory|1;EC24221|C Programming and Data Structures Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","EC24301|Signals and Systems|4;MA24303|Probability and Random Processes|4;EC24302|Electronic Circuits|3;EC24303|Theory and Design of Control Systems|3;EC24311|Digital System Design|4;GE24112|Problem Solving using Python|4;EC24321|Devices and Circuits Laboratory|2;HS24321|Communication Skills Building Laboratory|1;BS24321|System Discovery and Analysis|0","BS24301|Environmental Science and Sustainability|3;EC24401|Communication Theory|3;EC24402|Electromagnetic Fields and Waves|3;EC24411|Digital Signal Processing|4;EC24412|Linear Integrated Circuits|4;CS24414|Object-Oriented Programming|3;EC24422|Project Driven Learning|1;FC24301|Soft Skills|1","EC24501|Digital Communication|3;EC24502|Transmission Lines and RF Systems|3;|Professional Elective 1|3;EC24511|VLSI and Chip Design|4;EC24512|Computer Networks|4;EC24513|Microprocessors and Microcontrollers|3;EC24521|Communication Systems Laboratory|2;EC24522|Mini Project|1;FC24501|Universal Human Values and Service Learning|1;BS24502|Logical Reasoning and Aptitude Training|1","|Open Elective 1|3;|Professional Elective 2|3;|Professional Elective 3|3;|Professional Elective 4|3;GE24501|Project Management and Operations Management|2;GE24502|Entrepreneurship and International Business Market|2;EC24611|Embedded Real Time Systems with ARM|4;CS24611|Fundamentals of ML and AI|3;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1;GE24503|Financial Literacy|0","|Open Elective 2|3;|Open Elective 3|3;|Professional Elective 5|3;|Professional Elective 6|3;GE24701|Working to Engineer a Better World|2;|Audit Course|0;EC24711|Antennas and Microwave Engineering|4;EC24721|Professional Project I|2;EC24722|Internship|2","EC24821|Professional Project II|10"]},"Electrical and Electronics Engineering":{"url":"https://licet.ac.in/wp-content/uploads/2026/10/Curriculum_EEE_R2024_V_241026.pdf","sems":["MA24101|Calculus for Engineers|4;BE24102|Basic Civil and Mechanical Engineering|3;HS24101|English for Professional Communication|3;PH24101|Physics for Electrical Engineers|3;GE24101|Heritage of Tamils|1;GE24111|Engineering Graphics|4;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","EE24201|Circuit Theory|4;MA24202|Laplace Transforms and Complex Variables|4;CS24201|Programming in C|3;CY24201|Chemistry for Electronic Engineering|3;GE24201|Tamils and Technology|1;CS24221|C Programming Laboratory|2;EE24221|Circuit Theory Laboratory|2;CY24121|Engineering Chemistry Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","MA24302|Statistics and Numerical Methods|4;EE24301|Analog Electronics|3;EE24302|DC Machines and Transformers|3;EE24303|Electromagnetic Theory|3;EE24311|Digital Logic Circuits|4;EE24312|OOP using C++|3;EE24321|Analog Electronics Laboratory|1.5;EE24322|DC Machines and Transformers Laboratory|1.5;HS24321|Communication Skills Building Laboratory|1;FC24301|Soft Skills|1","BS24301|Environmental Science and Sustainability|3;EE24401|Measurements and Instrumentation|3;EE24402|Synchronous and Induction Machines|3;EE24411|Control Systems Design|4;EE24412|Transmission and Distribution|4;EE24413|Python Programming and Data Structures|3;EE24421|Synchronous and Induction Machines Laboratory|1.5;EE24422|Measurement and Instrumentation Laboratory|1.5;EE24423|Project Driven Learning|1;BS24321|System Discovery and Analysis|0","EE24501|Power Electronics|3;EE24502|Microprocessor and Microcontroller|3;GE24502|Entrepreneurship and International Business Market|2;EE24511|Power System Analysis|4;|Professional Elective 1|3;|Professional Elective 2|3;EE24521|Microprocessor and Microcontroller Laboratory|1.5;EE24522|Power Electronics Laboratory|1.5;FC24501|Universal Human Values and Service Learning|1;BS24502|Logical Reasoning and Aptitude Training|1","GE24501|Project Management and Operations Management|2;|Open Elective 1|3;|Professional Elective 3|3;|Professional Elective 4|3;EE24612|Power System Operation and Control|4;EE24613|Protection and Switchgear|4;EE24614|Energy Systems|3;GE24503|Financial Literacy|0;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1","|Open Elective 2|3;|Open Elective 3|3;GE24701|Working to Engineer a Better World|2;|Audit Course|0;|Professional Elective 5|3;|Professional Elective 6|3;|Professional Elective 7|3;EE24722|Professional Project I|2;EE24723|Internship|2","EE24722|Professional Project II|10"]},"Mechanical Engineering":{"url":"https://licet.ac.in/wp-content/uploads/2026/10/Curriculum_Mech_R2024_up28Oct.pdf","sems":["MA24101|Calculus for Engineers|4;BE24101|Basic Electrical and Electronics Engineering|3;HS24101|English for Professional Communication|3;PH24102|Engineering Physics|3;GE24101|Heritage of Tamils|1;GE24111|Engineering Graphics|4;GE24122|Engineering Practices Laboratory (Electrical and Electronics)|1;PH24121|Physics Laboratory|1;GE24123|Design Thinking|1;FC24102|Cultural Identities and Globalisation|0","MA24203|Applied Mathematics and Statistics|4;ME24201|Engineering Mechanics|4;CY24202|Engineering Chemistry|3;GE24201|Tamils and Technology|1;GE24112|Problem Solving using Python|4;BE24221|Basic Electrical and Electronics Engineering Laboratory|1.5;CY24121|Engineering Chemistry Laboratory|1;GE24121|Engineering Practices Laboratory (Civil and Mechanical)|1;FC24101|Life Skills|1","MA24304|Transforms and Partial Differential Equations|4;ME24301|Fluid Mechanics and Machinery|4;ME24302|Engineering Thermodynamics|3;ME24303|Manufacturing Technology I|3;ME24304|Engineering Materials and Metallurgy|3;ME24321|Manufacturing Technology Laboratory|1.5;ME24322|Fluid Mechanics and Machinery Laboratory|1.5;ME24323|Computer Aided Machine Drawing Laboratory|1.5;HS24321|Communication Skills Building Laboratory|1;BS24321|System Discovery and Analysis|0","MA24402|Numerical Methods|4;ME24401|Strength of Materials|3;ME24402|Kinematics of Machinery|3;ME24404|Thermal Engineering|3;BS24301|Environmental Science and Sustainability|3;ME24403|Manufacturing Technology II|3;ME24421|Strength of Materials Laboratory|1.5;ME24422|Thermal Engineering Laboratory|1.5;ME24423|Project Driven Learning|1;FC24301|Soft Skills|1","ME24501|Design of Machine Elements|4;|Professional Elective 1|3;|Professional Elective 2|3;|Professional Elective 3|3;GE24502|Entrepreneurship and International Business Market|2;ME24511|Dynamics of Machinery|3;ME24512|Metrology and Measurements|3;ME24521|CAD/CAM Laboratory|1.5;FC24501|Universal Human Values and Service Learning|1;BS24502|Logical Reasoning and Aptitude Training|1","ME24601|Finite Element Analysis|4;ME24602|Heat and Mass Transfer|4;|Professional Elective 4|3;|Professional Elective 5|3;|Professional Elective 6|3;GE24501|Project Management and Operations Management|2;ME24621|Finite Element Analysis and Simulation Laboratory|2;ME24622|Heat and Mass Transfer Laboratory|1.5;GE24621|Interdisciplinary Project|1;GE24622|Problem Solving Techniques|1;GE24503|Financial Literacy|0","ME24701|Mechatronics and IoT|3;|Professional Elective 7|3;|Open Elective 1|3;|Open Elective 2|3;|Open Elective 3|3;GE24701|Working to Engineer a Better World|2;|Audit Course|0;ME24721|Mechatronics and IoT Laboratory|2;ME24722|Professional Project I|2;ME24723|Internship|2","ME24821|Professional Project II|10"]}};
+const UNITS = {"MA24101":"Transformations|Differential Calculus|Functions of Several Variables|Integral Calculus|Multiple Integrals","BE24101":"Electrical Circuits|Electrical Machines|Analog Electronics|Digital Electronics|Sensors","CY24101":"Water Technology|Nano Chemistry|Electrochemistry and Corrosion|Storage Devices and Energy Sources|Chemical Sensors","HS24101":"Communication Basics|Professional Correspondence|Rhetoric Communication|Extended Narration|Language and Self","GE24101":"Language and Literature|Heritage: Rock Art Paintings to Modern Art, Sculpture|Folk and Martial Arts|Thinai Concept of Tamils|Contribution of Tamils to Indian National Movement and Indian Culture","GE24112":"Problem Solving and Introduction to Python Programming|Data Structures and Manipulation|Strings and Functions|Files, Exceptions, Classes and Objects|Modules and Packages","MA24201":"Probability and Random Variables|Two-Dimensional Random Variables|Random Processes|Queueing Models|Advanced Queueing Models","CS24201":"Basics of C Programming|Arrays and Strings|Functions and Pointers|Structures and Union|File Processing","PH24201":"Properties of Matter and Thermal Physics|Oscillations and Waves|Quantum Mechanics|Photonics and Fibre Optics|Quantum Theory of Solids","GE24201":"Weaving and Ceramic Technology|Design and Construction Technology|Manufacturing Technology|Agriculture and Irrigation Technology|Scientific Tamil and Tamil Computing","GE24111":"Plane Curves and Freehand Sketching|Projection of Points, Lines and Plane Surface|Projection of Solids|Section and Development of Solids|Isometric and Perspective Projections","FC24102":"Exploring Social and Cultural Identity|Regional and Cultural Influence on Social Behaviour and Identity|Dissemination of Mass Culture Practices|Socio-Cultural Changes via Globalisation|Embracing Global Identities"};
+let sylSem = 1;
+function showSyllabus() {
+  const name = $("#dept").value, dept = DEPTS[name];
+  $$("[data-syl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.syl == sylSem));
+  $("#sylPdf").href = dept.url;
+  $("#syllabus").innerHTML = dept.sems[sylSem-1].split(";").map(row => {
+    const [code, title, credits] = row.split("|");
+    const label = `${title} (${code ? code + ", " : ""}${credits} credits)`;
+    const units = name === "Computer Science and Engineering" && UNITS[code];
+    return units ? `<details><summary>${label}</summary><ol>${units.split("|").map(u => `<li>${u}</li>`).join("")}</ol></details>`
+                 : `<p class="subject">${label}</p>`;
+  }).join("");
+}
+$("#dept").innerHTML = Object.keys(DEPTS).map(d => `<option>${d}</option>`).join("");
+$("#sems").innerHTML = SEMS.map(n => `<button class="plain" data-syl="${n}" aria-label="Semester ${n}">Sem ${n}</button>`).join("");
+$("#dept").onchange = showSyllabus;
+$$("[data-syl]").forEach(b => b.onclick = () => { sylSem = +b.dataset.syl; showSyllabus(); });
+showSyllabus();
+$("#studentLogin").elements.dept.innerHTML = `<option value="">Select your department</option>` +
+  Object.keys(DEPTS).map(d => `<option>${d}</option>`).join("");
+
+/* ---------- attendance ---------- */
+const MIN = 75;   // change if the college uses a different limit
+let roster = load("pyqRoster", {
+  "DEMO01": {name:"Sample student one", cls:"CSE - B", marks:{}},
+  "DEMO02": {name:"Sample student two", cls:"CSE - B", marks:{}}
+});
+const tally = s => { const m = Object.values(s.marks); return {held:m.length, came:m.filter(Boolean).length}; };
+const percent = s => { const t = tally(s); return t.held ? t.came/t.held*100 : null; };
+const lastMarked = s => Object.keys(s.marks).sort().pop();
+const showPct = p => p === null ? "No record" : (Math.floor(p*10)/10) + "%";
+
+function renderAttendance() {      // a student only ever sees their own record
+  const s = roster[myReg], p = s ? percent(s) : null;
+  $("#att").textContent = showPct(p);
+  $("#att").classList.toggle("low", p !== null && p < MIN);
+  $("#attBar").style.width = (p || 0) + "%";
+  if (p === null) return $("#attNote").textContent = "Your attendance hasn't been added yet. Ask your class admin.";
+  const {held, came} = tally(s);
+  const need = Math.ceil((MIN*held - 100*came) / (100-MIN));
+  const spare = Math.floor((100*came - MIN*held) / MIN);
+  $("#attNote").textContent = `Present ${came} of ${held} days. ` +
+    (p < MIN ? `Attend the next ${need} days to reach ${MIN}%.` : `You can miss ${spare} more days and stay at ${MIN}% or above.`) +
+    ` Updated ${lastMarked(s)}.`;
+}
+
+let draft = {};
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+function openRoster() {
+  const names = [...new Set(Object.values(roster).map(s => s.cls))].sort();
+  const current = $("#cls").value;
+  $("#cls").innerHTML = names.map(c => `<option>${esc(c)}</option>`).join("");
+  if (names.includes(current)) $("#cls").value = current;
+  $("#date").max = today();
+  $("#date").value ||= today();
+  draft = {};
+  Object.entries(roster).filter(([,s]) => s.cls === $("#cls").value)
+    .forEach(([reg,s]) => draft[reg] = s.marks[$("#date").value] ?? true);
+  drawRoster();
+}
+function drawRoster() {
+  renderAdminDash();
+  const regs = Object.keys(draft).sort();
+  const saved = regs.length && regs.every(r => $("#date").value in roster[r].marks);
+  $("#markInfo").textContent = !regs.length ? "No students yet. Add them below."
+    : saved ? "Already saved for this date. Change and save again to correct it."
+    : "Not saved for this date yet. Tap a status to change it, then save.";
+  $("#saveAtt").hidden = !regs.length;
+  $("#roster").innerHTML = regs.map(r => {
+    const s = roster[r], p = percent(s);
+    return `<div class="student"><div><b>${esc(s.name)}</b><br>${esc(r)},
+      <span class="${p !== null && p < MIN ? "low" : ""}">${showPct(p)}</span></div>
+      <div class="row"><button class="plain" data-mark="${esc(r)}" aria-pressed="${!draft[r]}">${draft[r] ? "Present" : "Absent"}</button>
+      <button class="plain" data-remove="${esc(r)}">Remove</button></div></div>`;
+  }).join("");
+}
+$("#cls").onchange = $("#date").onchange = () => { $("#attStatus").textContent = ""; openRoster(); };
+$("#roster").onclick = e => {
+  const {mark, remove} = e.target.dataset;
+  if (mark) { draft[mark] = !draft[mark]; $("#attStatus").textContent = ""; drawRoster(); }
+  if (remove && confirm(`Remove ${roster[remove].name} and their attendance?`)) {
+    delete roster[remove]; delete draft[remove]; store("pyqRoster", roster); drawRoster();
+  }
+};
+$("#saveAtt").onclick = () => {
+  const date = $("#date").value;
+  if (!date || date > today()) return $("#attStatus").textContent = "Pick today or an earlier date.";
+  Object.entries(draft).forEach(([r,present]) => roster[r].marks[date] = present);
+  store("pyqRoster", roster); drawRoster();
+  $("#attStatus").textContent = "Attendance saved.";
+};
+$("#addStudent").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements, cls = f.cls.value.trim();
+  let added = 0, skipped = 0;
+  f.list.value.split("\n").filter(l => l.trim()).forEach(line => {
+    const [reg, ...rest] = line.split(",");
+    const key = reg.trim().toUpperCase(), name = rest.join(",").trim();
+    if (!key || !name || roster[key]) return skipped++;
+    roster[key] = {name, cls, marks:{}}; added++;
+  });
+  store("pyqRoster", roster); f.list.value = ""; openRoster();
+  $("#addStatus").textContent = `Added ${added}. Skipped ${skipped} (already listed or missing a name).`;
+};
+function openDesk(name) {
+  $$("[data-desk]").forEach(s => s.hidden = s.dataset.desk !== name);
+  $$("[data-admin]").forEach(b => b.setAttribute("aria-pressed", b.dataset.admin === name));
+  if (name === "attendance") openRoster();
+}
+$$("[data-admin]").forEach(b => b.onclick = () => openDesk(b.dataset.admin));
+
+/* ---------- recent visitors ---------- */
+// Shared between everyone when server.js is running; otherwise only this browser's visits
+async function logVisit(entry) {
+  let list, shared = true;
+  try {
+    const res = await fetch("/api/visits", entry
+      ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(entry)} : {});
+    if (!res.ok) throw new Error();
+    list = await res.json();
+  } catch {
+    shared = false;
+    list = load("pyqVisits", []);
+    if (entry) { list = [{...entry, at:Date.now()}, ...list].slice(0,20); store("pyqVisits", list); }
+  }
+  $("#visitors").innerHTML = list.map(v => `<p><b>${esc(v.name)}</b>, ${esc(v.dept)}<br>
+    ${new Date(v.at).toLocaleString([], {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</p>`).join("")
+    || "<p>No visitors yet.</p>";
+  $("#visitNote").textContent = shared ? "" : "Showing visits from this browser only.";
+}
+
+/* ---------- practice ---------- */
+function counts() {
+  const map = new Map();
+  papers.forEach(p => new Set(p.questions).forEach(q => {
+    const k = p.subject + "|" + q.toLowerCase().replace(/[^a-z0-9]/g,"");
+    const h = map.get(k) || {q, subject:p.subject, sem:p.sem, n:0};
+    h.n++; map.set(k,h);
+  }));
+  return [...map.values()].sort((a,b) => b.n-a.n);
+}
+function award(key, points) {            // once per question per day
+  const k = dayKey(new Date()) + key;
+  if (me.done[k]) return false;
+  me.done[k] = true; me.xp += points; saveUsers(); return true;
+}
+const random = list => list[Math.floor(Math.random()*list.length)];
+let guess, flip;
+function nextGuess() {
+  guess = random(counts()); $("#guessMsg").textContent = "";
+  $("#guessQ").textContent = guess ? `"${guess.q}" How many papers asked this?` : "No questions yet.";
+  const max = Math.max(3, guess?.n || 0);
+  $("#guessOpts").innerHTML = guess ? Array.from({length:max}, (_,i) => `<button data-n="${i+1}">${i+1}</button>`).join("") : "";
+}
+$("#guessOpts").onclick = e => {
+  const n = +e.target.dataset.n; if (!n) return;
+  const right = n === guess.n;
+  const got = right && award("g"+guess.q, 10);
+  $("#guessMsg").textContent = right ? "Correct." + (got ? " +10 XP" : "") : `Not quite. It was asked in ${guess.n}.`;
+  $("#guessOpts").innerHTML = "";
+};
+function nextFlip() {
+  flip = random(counts()); $("#flipBack").hidden = true;
+  $("#flipQ").textContent = flip ? flip.q : "No questions yet.";
+  $("#flipBack").textContent = flip ? `${flip.subject}, semester ${flip.sem}. In ${flip.n} paper(s).` : "";
+}
+$("#guessNext").onclick = nextGuess;
+$("#flipNext").onclick = nextFlip;
+$("#flip").onclick = () => $("#flipBack").hidden = !$("#flipBack").hidden;
+$("#explain").onclick = () => { if (flip) { tab("ai"); ask("Explain simply how to answer: " + flip.q); } };
+
+const boss = {};
+function bossDraw() {
+  const left = Math.max(0, Math.round((boss.end-Date.now())/1000));
+  if (!left || boss.i >= boss.list.length) return bossEnd();
+  $("#clock").textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+  $("#bossQ").textContent = boss.list[boss.i].q;
+}
+function bossButtons(on) { $("#bossStart").hidden = on; $("#bossYes").hidden = $("#bossNo").hidden = !on; }
+function bossEnd() {
+  clearInterval(boss.id); bossButtons(false);
+  $("#bossQ").textContent = `Battle over. You knew ${boss.score} of ${boss.list.length}.`;
+}
+$("#bossStart").onclick = () => {
+  Object.assign(boss, {list:counts().slice(0,10), i:0, score:0, end:Date.now()+15*60*1000});
+  bossButtons(true); boss.id = setInterval(bossDraw, 1000); bossDraw();
+};
+$("#bossYes").onclick = () => { award("b"+boss.list[boss.i].q, 5); boss.score++; boss.i++; bossDraw(); };
+$("#bossNo").onclick = () => { boss.i++; bossDraw(); };
+function resetPractice() {
+  clearInterval(boss.id); bossButtons(false); $("#clock").textContent = ""; $("#bossQ").textContent = "";
+  nextGuess(); nextFlip();
+}
+
+/* ---------- AI chat ---------- */
+const history = [];
+function say(text, who) {
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  $("#chat").append(d); $("#chat").scrollTop = $("#chat").scrollHeight;
+  return d;
+}
+async function ask(text) {
+  const student = me;
+  say(text, "me");
+  const reply = say("Thinking...", "bot");
+  history.push({role:"user", content:text});
+  let answer;
+  try {
+    const res = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({messages: history.slice(-9), repeated: counts().filter(x => x.n > 1)})});
+    if (!res.ok) throw new Error();
+    answer = (await res.json()).answer;
+    if (student === me) history.push({role:"assistant", content:answer});
+  } catch {
+    history.pop();
+    const top = counts().filter(x => x.n > 1).slice(0,5);
+    answer = /repeat/i.test(text) && top.length
+      ? top.map(r => `${r.q} (${r.n} papers, ${r.subject})`).join("\n")
+      : "The AI helper is offline right now. Meanwhile, open Papers and start with 'Study these first'.";
+  }
+  reply.textContent = answer;
+}
+$("#askForm").onsubmit = e => { e.preventDefault(); const q = $("#q").value.trim(); $("#q").value = ""; if (q) ask(q); };
+$$("[data-ask]").forEach(b => b.onclick = () => ask(b.dataset.ask));
+$$("[data-logout]").forEach(b => b.addEventListener("click", () => history.length = 0));
+</script>
+</body>
+</html>
